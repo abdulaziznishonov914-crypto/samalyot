@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Retro City Driver — GTA Uslubidagi Shahar O'yini</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game-wrapper">
+    <canvas id="gameCanvas" width="1280" height="720"></canvas>
+
+    <!-- Yuqori HUD -->
+    <div id="hud">
+      <div class="hud-panel">
+        <div class="hud-label">NAQD PUL</div>
+        <div id="cash-display" class="hud-value cash">$0</div>
+      </div>
+      <div class="hud-panel mission-panel">
+        <div class="hud-label">JORIY TOPSHIRIQ</div>
+        <div id="mission-text" class="hud-value mission">Topshiriq kutilmoqda...</div>
+        <div id="mission-timer" class="hud-sub"></div>
+      </div>
+      <div class="hud-panel right-hud">
+        <div class="hud-label">HOLAT</div>
+        <div id="player-state" class="hud-value state">PIYODA</div>
+        <button id="sound-toggle" class="icon-btn" title="Ovozni yoqish/o'chirish">🔊 Ovoz: ON</button>
+      </div>
+    </div>
+
+    <!-- Mini-xarita -->
+    <div id="minimap-container">
+      <canvas id="minimapCanvas" width="170" height="170"></canvas>
+      <div class="minimap-caption">MINI-XARITA</div>
+    </div>
+
+    <!-- Pastki boshqaruv yordami -->
+    <div id="controls-bar">
+      <span><b>WASD / Strelochka</b> — Yurish / Haydash</span>
+      <span><b>Shift</b> — Turbo / Yugurish</span>
+      <span><b>Space</b> — Qo'l tormozi</span>
+      <span><b>E / F</b> — Mashinaga kirish / chiqish</span>
+      <span><b>M</b> — Yangi topshiriq</span>
+    </div>
+
+    <!-- Mobil / Sensorli tugmalar -->
+    <div id="touch-controls">
+      <div class="dpad">
+        <button data-key="ArrowUp" class="touch-btn">▲</button>
+        <div class="dpad-row">
+          <button data-key="ArrowLeft" class="touch-btn">◀</button>
+          <button data-key="ArrowDown" class="touch-btn">▼</button>
+          <button data-key="ArrowRight" class="touch-btn">▶</button>
+        </div>
+      </div>
+      <div class="action-pad">
+        <button data-key="KeyE" class="touch-btn action-btn">E (Kir/Chiq)</button>
+        <button data-key="ShiftLeft" class="touch-btn action-btn">TURBO</button>
+        <button data-key="Space" class="touch-btn action-btn">TORMOZ</button>
+      </div>
+    </div>
+
+    <!-- Boshlash / Yordam oynasi -->
+    <div id="overlay" class="overlay visible">
+      <div class="overlay-card">
+        <h1>RETRO CITY DRIVER</h1>
+        <p class="subtitle">
+          Shahar bo'ylab sayr qiling, bo'sh mashinalarga o'tiring, kuryerlik, taksi va nazorat nuqtasi topshiriqlarini bajaring!
+        </p>
+        <ul class="feature-list">
+          <li><b>Piyoda va Haydovchi rejimi:</b> Mashinalar yonida <b>E</b> yoki <b>F</b> tugmasini bosib rulga o'tiring.</li>
+          <li><b>3 xil topshiriq:</b> Kuryer yetkazib berish, nazorat nuqtalari poygasi va taksi yo'lovchisi.</li>
+          <li><b>Retro Web Audio ovozlar:</b> Dvigatel, tormoz, mashinaga kirish va topshiriq signallari.</li>
+        </ul>
+        <button id="start-btn" class="primary-btn">O'YINNI BOSHLASH</button>
+      </div>
+    </div>
+  </div>
+
+<script src="./game.js"></script>
+</body>
+</html>
